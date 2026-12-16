@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voidfill"
+version = "0.1.0"
+description = "Auto-selecting missing data imputer built from scratch with NumPy"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas"]
+
+[project.optional-dependencies]
+# scikit-learn and SciPy are used ONLY to check our math in tests and as
+# competitors in the benchmark. VoidFill itself never imports them.
+dev = ["pytest", "scikit-learn", "scipy"]
+benchmark = ["scikit-learn", "scipy", "matplotlib", "tabulate"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
